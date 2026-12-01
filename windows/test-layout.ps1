@@ -35,7 +35,7 @@ function Get-State([string]$mods) {
 $failed = 0
 foreach ($layout in (Get-Content -Raw -Encoding UTF8 $Cases | ConvertFrom-Json)) {
     $hkl = [Kb]::LoadKeyboardLayout($layout.klid, 0x80)  # KLF_NOTELLSHELL
-    $got = '{0:X8}' -f ($hkl.ToInt64() -band 0xFFFFFFFF)
+    $got = '{0:X8}' -f ($hkl.ToInt64() -band [long]4294967295)
     if ($got -ne $layout.hkl) {
         Write-Host "XATO $($layout.klid): maket yuklanmadi (HKL $got, kutilgan $($layout.hkl))"
         $failed++
