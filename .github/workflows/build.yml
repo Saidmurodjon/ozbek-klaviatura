@@ -84,7 +84,10 @@ jobs:
         shell: powershell
         run: |
           $klids = (Get-Content windows\build\klids.txt).Trim()
+          Write-Host "Foydalanuvchi: $env:USERNAME, seans: $([Environment]::UserInteractive)"
+          Write-Host "Oldin:"; Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips | Out-String | Write-Host
           windows\til-royxati.ps1 -Klids $klids
+          Write-Host "Keyin:"; Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips | Out-String | Write-Host
           $tips = (Get-WinUserLanguageList | ForEach-Object InputMethodTips)
           Write-Host "Qo'shilgandan keyin: $($tips -join ', ')"
           foreach ($k in $klids.Split(',')) { if (-not ($tips -match ":$k$")) { throw "$k til ro'yxatida yo'q" } }
