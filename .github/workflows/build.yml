@@ -78,30 +78,41 @@ jobs:
           Start-Process $setup.FullName -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=""'
           windows\test-layout.ps1
 
-      - name: "Tajriba: til ro'yxati"
+      - name: "Sinov: til ro'yxatiga qo'shish va olib tashlash"
+        # O'rnatuvchi kabi Windows PowerShell 5.1: pwsh 7 da International moduli
+        # vositachi seans orqali ishlaydi va til ro'yxati o'zgarishi saqlanmaydi
         shell: powershell
-        continue-on-error: true
         run: |
-          function Show($t) { Write-Host "== $t"; Get-WinUserLanguageList | % { Write-Host "  $($_.LanguageTag): $($_.InputMethodTips -join ', ')" } }
-          function Reset { $l = New-WinUserLanguageList en-US; Set-WinUserLanguageList $l -Force -WarningAction SilentlyContinue }
-          Show 'boshlang`ich'
-          Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts' | ? PSChildName -like 'a*' | % { Write-Host "  reg $($_.PSChildName): $((Get-ItemProperty $_.PSPath).'Layout Id') $((Get-ItemProperty $_.PSPath).'Layout File')" }
-          foreach ($tip in '0409:A0000443', '0409:a0000443', '0443:A0000443', '0409:00000407', '0409:{F0E10443}') {
-            Reset
-            $l = Get-WinUserLanguageList
-            $l[0].InputMethodTips.Add($tip)
-            Write-Host "-- qo'shishdan oldin (xotirada): $($l[0].InputMethodTips -join ', ')"
-            try { Set-WinUserLanguageList $l -Force -WarningAction SilentlyContinue } catch { Write-Host "  Set xato: $_" }
-            Show "tip=$tip"
+          $ErrorActionPreference = 'Stop'
+          $klids = (Get-Content windows\build\klids.txt).Trim()
+          function Tips { $r = @(); foreach ($l in (Get-WinUserLanguageList)) { foreach ($t in $l.InputMethodTips) { $r += "$($l.LanguageTag)=$t" } }; return $r }
+          function Expect($want, $absent) {
+            $t = Tips; Write-Host "  $($t -join ', ')"
+            foreach ($w in $want)   { if ($t -notcontains $w) { throw "yo'q: $w" } }
+            foreach ($a in $absent) { if ($t -contains $a)    { throw "ortiqcha: $a" } }
           }
-          Reset
-          $l = Get-WinUserLanguageList; $l.Add('uz-Latn')
-          Write-Host "-- uz-Latn qo'shilganda standart tiplar: $(($l | ? LanguageTag -eq 'uz-Latn').InputMethodTips -join ', ')"
-          ($l | ? LanguageTag -eq 'uz-Latn').InputMethodTips.Add('0443:A0000443')
-          Set-WinUserLanguageList $l -Force -WarningAction SilentlyContinue
-          Show 'uz-Latn + 0443:A0000443'
-          Reset
-          Show 'tiklandi'
+          function SetOnly($tag) { Set-WinUserLanguageList (New-WinUserLanguageList $tag) -Force -WarningAction SilentlyContinue }
+
+          Write-Host "1. English (US) bor: maket uning ostiga tushadi"
+          SetOnly en-US
+          windows\til-royxati.ps1 -Klids $klids
+          Expect @('en-US=0409:00000409', 'en-US=0409:A0000443', 'en-US=0409:A0010443') @()
+          windows\til-royxati.ps1 -Klids $klids -Remove
+          Expect @('en-US=0409:00000409') @('en-US=0409:A0000443', 'en-US=0409:A0010443')
+
+          Write-Host "2. English (US) yo'q: Oʻzbek (lotin) qo'shiladi va olib tashlanadi"
+          SetOnly ru-RU
+          windows\til-royxati.ps1 -Klids $klids
+          Expect @('ru-RU=0419:00000419', 'uz-Latn=0443:A0000443', 'uz-Latn=0443:A0010443') @('uz-Latn=0443:00000443')
+          windows\til-royxati.ps1 -Klids $klids -Remove
+          Expect @('ru-RU=0419:00000419') @('uz-Latn=0443:A0000443')
+
+          Write-Host "3. Noto'g'ri KLID: ro'yxat o'zgarmasligi kerak"
+          SetOnly en-US
+          $failed = $false
+          try { windows\til-royxati.ps1 -Klids 'xyz' } catch { $failed = $true; Write-Host "  kutilgan xato: $_" }
+          if (-not $failed) { throw "noto'g'ri KLID qabul qilindi" }
+          Expect @('en-US=0409:00000409') @()
 
       - name: "Sinov: o'chirish"
         shell: pwsh
