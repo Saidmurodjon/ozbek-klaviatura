@@ -28,7 +28,7 @@ jobs:
         run: |
           pkgutil --payload-files dist/mac/dmg/*.pkg
           pkgutil --payload-files dist/mac/dmg/*.pkg | grep -q '\.keylayout$'
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: macos
           path: dist/*.dmg
@@ -123,7 +123,7 @@ jobs:
             if (Test-Path "HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\$k") { throw "$k registrda qoldi" }
           }
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: windows
           path: |
