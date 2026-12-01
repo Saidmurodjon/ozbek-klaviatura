@@ -42,4 +42,4 @@ Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Fil
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\til-royxati.ps1"" -Klids ""{#Klid_direct}"""; Flags: runhidden runasoriginaluser; Tasks: adddirect
 
 [UninstallRun]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\til-royxati.ps1"" -Klids ""{#Klids}"" -Remove"; Flags: runhidden runasoriginaluser; RunOnceId: "RemoveTips"
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\til-royxati.ps1"" -Klids ""{#Klids}"" -Remove"; Flags: runhidden; RunOnceId: "RemoveTips"
