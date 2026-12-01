@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import uzlayout as U  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "build"
-BUNDLE_NAME = "Ozbek-yangi-lotin.bundle"
+BUNDLE_NAME = "uzkeyboard.bundle"
 
 # O'lik tugmalar: holat nomi -> (birlashtiruvchi belgi, yakka belgi)
 DEAD = {

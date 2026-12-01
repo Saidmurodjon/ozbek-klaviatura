@@ -36,7 +36,7 @@ New-Item -ItemType Directory -Force $zipDir | Out-Null
 foreach ($a in 'amd64', 'wow64', 'x86') { Copy-Item -Recurse "$build\$a" "$zipDir\$a" }
 Copy-Item "$build\ozbek.reg", "$build\ozbek-ochirish.reg", "$build\klids.txt" $zipDir
 Copy-Item windows\install.bat, windows\uninstall.bat, windows\til-royxati.ps1, LICENSE $zipDir
-Compress-Archive -Force "$zipDir\*" "dist\Ozbek-klaviatura-$version-windows.zip"
+Compress-Archive -Force "$zipDir\*" "dist\uzkeyboard-$version-windows.zip"
 
 if (Test-Path $Iscc) {
     & $Iscc windows\ozbek.iss

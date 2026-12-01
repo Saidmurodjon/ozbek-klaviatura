@@ -1,5 +1,5 @@
 # Yagona manba (QORALAMA). Windows .klc va macOS .keylayout shu fayldan generatsiya qilinadi.
-name: "Oʻzbek (yangi lotin)"
+name: "Özbek (yangi lotin)"
 base: us
 version: "0.1.0"
 mac_bundle_id: "uz.yangilotin.keyboardlayout"
@@ -7,8 +7,8 @@ win_locale_id: "0443"          # uz-Latn-UZ
 win_locale_name: "uz-Latn-UZ"
 variants:
   altgr:
-    title: "Oʻzbek (yangi lotin) — AltGr"
-    title_mac: "Oʻzbek (yangi lotin) — Option"
+    title: "Özbek lotin (AltGr)"
+    title_mac: "Özbek lotin (Option)"
     mac_id: -19011             # macOS: manfiy, noyob
     win_dll: uzlatalt          # Windows: ≤8 belgi
     win_klid: a0000443
@@ -20,7 +20,7 @@ variants:
       c: [ç, Ç]
       "'": [ʼ, ʼ]     # tutuq belgisi U+02BC (ochiq masala)
   direct:
-    title: "Oʻzbek (yangi lotin) — alohida tugma"
+    title: "Özbek lotin (alohida tugma)"
     mac_id: -19012
     win_dll: uzlatdir
     win_klid: a0010443

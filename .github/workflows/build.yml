@@ -22,6 +22,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: "README rasmlari YAML ga mosmi"
+        run: |
+          python tools/gen_svg.py
+          git diff --exit-code docs/img || { echo "docs/img eskirgan: python tools/gen_svg.py ni ishga tushiring"; exit 1; }
       - name: "Yig'ish (.keylayout → .bundle → .pkg → .dmg)"
         run: bash macos/build.sh
       - name: ".pkg tarkibini tekshirish"
@@ -117,7 +121,7 @@ jobs:
       - name: "Sinov: o'chirish"
         shell: pwsh
         run: |
-          $unins = Get-ChildItem "${env:ProgramFiles}\Ozbek klaviaturasi\unins*.exe" | Select-Object -First 1
+          $unins = Get-ChildItem "${env:ProgramFiles}\uzkeyboard\unins*.exe" | Select-Object -First 1
           Start-Process $unins.FullName -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
           foreach ($k in 'a0000443', 'a0010443') {
             if (Test-Path "HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\$k") { throw "$k registrda qoldi" }
@@ -152,5 +156,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd out && sha256sum * > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" \
-            --title "Özbek klaviaturasi $GITHUB_REF_NAME" --generate-notes
+          pre=""; case "$GITHUB_REF_NAME" in v0.*) pre="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" $pre \
+            --title "uzkeyboard $GITHUB_REF_NAME" --notes-file ../docs/release-notes.md

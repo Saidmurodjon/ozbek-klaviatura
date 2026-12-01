@@ -126,9 +126,9 @@ def klc(cfg, var):
     lid = cfg["win_locale_id"]
     return f"""KBD\t{var["win_dll"]}\t"{title}"
 
-COPYRIGHT\t"(c) 2026 Ozbek klaviaturasi mualliflari. MIT litsenziyasi."
+COPYRIGHT\t"(c) 2026 uzkeyboard mualliflari. MIT litsenziyasi."
 
-COMPANY\t"Ozbek klaviaturasi (ochiq kod)"
+COMPANY\t"uzkeyboard (oçiq kod)"
 
 LOCALENAME\t"{cfg["win_locale_name"]}"
 
@@ -168,7 +168,7 @@ DESCRIPTIONS
 LANGUAGENAMES
 
 0409\tUzbek (Latin)
-{lid}\tOʻzbek
+{lid}\tÖzbek
 
 ENDKBD
 """

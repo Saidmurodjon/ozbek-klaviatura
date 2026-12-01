@@ -4,10 +4,10 @@
 
 [Setup]
 AppId={{6C1F3B2A-8E4D-4A57-9B0C-0D2E5A7F3B19}
-AppName=Özbek klaviaturasi (yangi lotin)
+AppName=uzkeyboard (Özbek klaviaturasi)
 AppVersion={#AppVersion}
 AppPublisher=Özbek klaviaturasi (ochiq kod)
-DefaultDirName={autopf}\Ozbek klaviaturasi
+DefaultDirName={autopf}\uzkeyboard
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
@@ -15,12 +15,12 @@ PrivilegesRequired=admin
 ArchitecturesAllowed=x64os or x86os
 ArchitecturesInstallIn64BitMode=x64os
 OutputDir=..\dist
-OutputBaseFilename=Ozbek-klaviatura-{#AppVersion}-setup
+OutputBaseFilename=uzkeyboard-{#AppVersion}-setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 LicenseFile=..\LICENSE
-UninstallDisplayName=Özbek klaviaturasi (yangi lotin)
+UninstallDisplayName=uzkeyboard (Özbek klaviaturasi)
 
 [Languages]
 Name: "uz"; MessagesFile: "compiler:Default.isl"

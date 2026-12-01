@@ -1,0 +1,20 @@
+uzkeyboard: yangi özbek lotin alifbosi uçun klaviatura maketi
+https://github.com/Saidmurodjon/uzkeyboard
+
+ÖRNATIŞ
+  1. uzkeyboard-*.pkg paketini oçing. Paket imzolanmagan, şuning uçun birinçi marta
+     öng tugma bilan bosib «Open» buyruğini tanlang.
+     Paketsiz örnatiş: uzkeyboard.bundle papkasini ~/Library/Keyboard Layouts ga köçiring.
+  2. Tizimdan çiqib qayta kiring.
+  3. System Settings → Keyboard → Text Input → Edit → «+» → Uzbek bölimidan maketni qöşing.
+
+MAKETLAR
+  Özbek lotin (Option)          Option + O G S C → ö ğ ş ç, Shift bilan Ö Ğ Ş Ç,
+                                Option + ' → ʼ. Qolgan tugmalar US maketidagidek.
+  Özbek lotin (alohida tugma)   [ → ö   ] → ğ   ; → ş   ' → ç   ` → ʼ
+
+ALMAŞTIRIŞ
+  Ctrl+Space yoki 🌐 tugmasi.
+
+ÖÇIRIŞ
+  /Library/Keyboard Layouts/uzkeyboard.bundle papkasini öçiring va tizimdan çiqib qayta kiring.

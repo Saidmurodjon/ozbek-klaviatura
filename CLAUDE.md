@@ -19,8 +19,8 @@ O‘ → Ö, G‘ → Ğ, Sh → Ş, Ch → Ç; Ng alohida harf emas; tutuq belg
 **1-variant asosiy** (2026-12-01 qarori): US maketi o'rniga ishlatiladi, ingliz/o'zbek/kod bitta maketda.
 O'rnatuvchi standart holatda faqat uni til ro'yxatiga qo'shadi; 2-variant ixtiyoriy belgi bilan.
 Tilmoch (tilmoch.ai) tayyor maketi faqat alohida tugma turida — bizning farqimiz shu va ochiq kod.
-1. **"Oʻzbek (yangi lotin) — AltGr"**: US maket o'zgarmaydi; AltGr/Option + o/g/s/c → ö/ğ/ş/ç (Shift bilan bosh harf).
-2. **"Oʻzbek (yangi lotin) — alohida tugma"**: Tilmoch joylashuviga mos (2026-12-01 tasdiqlandi):
+1. **"Özbek lotin (AltGr)"** (macOS: "Özbek lotin (Option)"): US maket o'zgarmaydi; AltGr/Option + o/g/s/c → ö/ğ/ş/ç (Shift bilan bosh harf).
+2. **"Özbek lotin (alohida tugma)"**: Tilmoch joylashuviga mos (2026-12-01 tasdiqlandi):
    `[`→ö `]`→ğ `;`→ş `'`→ç `` ` ``→ʼ; `\`→`;` `:`; Shift+`,` `.`→“ ”; asl `[ ] ' ` \ < >` AltGr qatlamida.
 
 ## Ochiq masalalar
@@ -34,6 +34,10 @@ Tilmoch (tilmoch.ai) tayyor maketi faqat alohida tugma turida — bizning farqim
 3. `windows/` — `.klc` generatsiyasi, `kbdutool` bilan `.dll`, Inno Setup `.iss`.
 4. `.github/workflows/build.yml` — ikkala platforma, tag bo'yicha Release.
 5. README: o'rnatish, almashtirish (Win+Space / Ctrl+Space), o'chirish.
+
+## Nomlar
+Repo: github.com/Saidmurodjon/uzkeyboard (public). Fayllar: `uzkeyboard-<versiya>…`, bundle `uzkeyboard.bundle`.
+Maket nomlarida "—" ishlatilmaydi (egasi talabi); README'da uzun tire, nuqtali vergul, chiziqcha ro'yxat yo'q.
 
 ## Egasi
 Saidmurod — kod chat ichida inline ko'rsatilishini afzal ko'radi.

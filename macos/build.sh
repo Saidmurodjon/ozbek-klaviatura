@@ -1,12 +1,12 @@
 #!/bin/bash
 # macOS: YAML -> .keylayout -> .bundle -> .pkg -> .dmg
-# Natija: dist/Ozbek-klaviatura-<versiya>.dmg (ichida .pkg va qo'lda o'rnatish uchun .bundle)
+# Natija: dist/uzkeyboard-<versiya>.dmg (içida .pkg va qölda örnatiş uçun .bundle)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION=$(python3 -c 'import sys; sys.path.insert(0,"tools"); import uzlayout as U; print(U.load()["version"])')
 BID=$(python3 -c 'import sys; sys.path.insert(0,"tools"); import uzlayout as U; print(U.load()["mac_bundle_id"])')
-BUNDLE="Ozbek-yangi-lotin.bundle"
+BUNDLE="uzkeyboard.bundle"
 
 rm -rf macos/build dist/mac
 python3 macos/gen_keylayout.py
@@ -25,11 +25,11 @@ export COPYFILE_DISABLE=1
 pkgbuild --root dist/mac/root \
   --install-location "/Library/Keyboard Layouts" \
   --identifier "$BID.pkg" --version "$VERSION" \
-  "dist/mac/dmg/Ozbek-klaviatura-$VERSION.pkg"
+  "dist/mac/dmg/uzkeyboard-$VERSION.pkg"
 
 cp -R "macos/build/$BUNDLE" dist/mac/dmg/
-cp macos/OQIBCHIQING.txt dist/mac/dmg/ 2>/dev/null || true
-rm -f "dist/Ozbek-klaviatura-$VERSION.dmg"
-hdiutil create -quiet -volname "Özbek klaviaturasi $VERSION" -srcfolder dist/mac/dmg \
-  -fs HFS+ -format UDZO "dist/Ozbek-klaviatura-$VERSION.dmg"
-echo "Tayyor: dist/Ozbek-klaviatura-$VERSION.dmg"
+cp macos/ÖQIBÇIQING.txt dist/mac/dmg/
+rm -f "dist/uzkeyboard-$VERSION.dmg"
+hdiutil create -quiet -volname "uzkeyboard $VERSION" -srcfolder dist/mac/dmg \
+  -fs HFS+ -format UDZO "dist/uzkeyboard-$VERSION.dmg"
+echo "Tayyor: dist/uzkeyboard-$VERSION.dmg"

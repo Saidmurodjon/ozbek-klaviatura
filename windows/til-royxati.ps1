@@ -2,7 +2,7 @@
 #   powershell -File til-royxati.ps1 -Klids "A0000443,A0010443" [-Remove]
 #
 # Qöşişda: röyxatda English (US) bölsa maket uning ostiga qöşiladi (ortiqça til paydo bölmaydi),
-# aks holda Oʻzbek (lotin) tili qöşiladi va maket uning ostiga tuşadi.
+# aks holda Özbek (lotin) tili qöşiladi va maket uning ostiga tuşadi.
 # Olib taşlaşda: maket barça tillar ostidan olinadi. Faqat şu maket qolgan til ham olib taşlanadi.
 #
 # Windows PowerShell 5.1 da işlatiladi (pwsh 7 da International moduli özgarişni saqlamaydi).
