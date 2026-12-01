@@ -1,0 +1,133 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MSKLC_URL: https://download.microsoft.com/download/6/f/5/6f5ce43a-e892-4fd1-b9a6-1a0cbb64e6e2/MSKLC.exe
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: "Yig'ish (.keylayout → .bundle → .pkg → .dmg)"
+        run: bash macos/build.sh
+      - name: ".pkg tarkibini tekshirish"
+        run: |
+          pkgutil --payload-files dist/mac/dmg/*.pkg
+          pkgutil --payload-files dist/mac/dmg/*.pkg | grep -q '\.keylayout$'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: dist/*.dmg
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+
+      - name: "kbdutool (MSKLC 1.4) ni olish"
+        shell: pwsh
+        run: |
+          $tmp = Join-Path $env:RUNNER_TEMP 'msklc'
+          New-Item -ItemType Directory -Force $tmp | Out-Null
+          Invoke-WebRequest $env:MSKLC_URL -OutFile "$tmp\MSKLC.exe"
+          Write-Host "SHA256: $((Get-FileHash "$tmp\MSKLC.exe").Hash)"
+          # O'rnatmasdan ochamiz: .exe ichidagi .msi → administrativ o'rnatish (faqat fayllar)
+          7z x "$tmp\MSKLC.exe" "-o$tmp\x" -y | Out-Null
+          $msi = Get-ChildItem "$tmp\x" -Recurse -Filter *.msi | Select-Object -First 1
+          if (-not $msi) { throw "MSKLC.exe ichida .msi topilmadi" }
+          Start-Process msiexec -Wait -ArgumentList '/a', "`"$($msi.FullName)`"", '/qn', "TARGETDIR=`"$tmp\msi`""
+          $kbd = Get-ChildItem "$tmp\msi" -Recurse -Filter kbdutool.exe |
+                 Where-Object { $_.DirectoryName -match 'i386' } | Select-Object -First 1
+          if (-not $kbd) { $kbd = Get-ChildItem "$tmp\msi" -Recurse -Filter kbdutool.exe | Select-Object -First 1 }
+          if (-not $kbd) { throw "kbdutool.exe topilmadi" }
+          "KBDUTOOL=$($kbd.FullName)" >> $env:GITHUB_ENV
+
+      - name: "Inno Setup"
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          "ISCC=${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" >> $env:GITHUB_ENV
+
+      - name: "Yig'ish (.klc → .dll → setup.exe, .zip)"
+        shell: pwsh
+        run: windows\build.ps1 -Kbdutool $env:KBDUTOOL -Iscc $env:ISCC
+
+      - name: "Sinov: jim o'rnatish va har bir tugmani tekshirish"
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\*-setup.exe | Select-Object -First 1
+          Start-Process $setup.FullName -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=""'
+          windows\test-layout.ps1
+
+      - name: "Sinov: til ro'yxatiga qo'shish va olib tashlash"
+        shell: pwsh
+        run: |
+          $klids = (Get-Content windows\build\klids.txt).Trim()
+          windows\til-royxati.ps1 -Klids $klids
+          $tips = (Get-WinUserLanguageList | ForEach-Object InputMethodTips)
+          Write-Host "Qo'shilgandan keyin: $($tips -join ', ')"
+          foreach ($k in $klids.Split(',')) { if (-not ($tips -match ":$k$")) { throw "$k til ro'yxatida yo'q" } }
+          windows\til-royxati.ps1 -Klids $klids -Remove
+          $tips = (Get-WinUserLanguageList | ForEach-Object InputMethodTips)
+          Write-Host "Olib tashlangandan keyin: $($tips -join ', ')"
+          foreach ($k in $klids.Split(',')) { if ($tips -match ":$k$") { throw "$k ro'yxatda qoldi" } }
+
+      - name: "Sinov: o'chirish"
+        shell: pwsh
+        run: |
+          $unins = Get-ChildItem "${env:ProgramFiles}\Ozbek klaviaturasi\unins*.exe" | Select-Object -First 1
+          Start-Process $unins.FullName -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+          foreach ($k in 'a0000443', 'a0010443') {
+            if (Test-Path "HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\$k") { throw "$k registrda qoldi" }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/*-setup.exe
+            dist/*-windows.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Teg va YAML versiyasi mosligini tekshirish"
+        run: |
+          want=$(grep -E '^version:' layout/uz-yangi.yaml | sed -E 's/.*"(.*)".*/\1/')
+          [ "v$want" = "$GITHUB_REF_NAME" ] || { echo "Teg $GITHUB_REF_NAME, YAML v$want"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: "Release"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && sha256sum * > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" \
+            --title "Özbek klaviaturasi $GITHUB_REF_NAME" --generate-notes

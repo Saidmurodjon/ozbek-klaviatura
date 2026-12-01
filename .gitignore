@@ -1,0 +1,5 @@
+macos/build/
+windows/build/
+dist/
+__pycache__/
+.DS_Store

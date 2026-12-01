@@ -1,0 +1,14 @@
+Özbek klaviaturasi (yangi lotin alifbosi)
+
+O'rnatish:
+  1. Ozbek-klaviatura-*.pkg ni ikki marta bosing (imzosiz: o'ng tugma → «Ochish»).
+     Yoki Ozbek-yangi-lotin.bundle ni ~/Library/Keyboard Layouts papkasiga ko'chiring.
+  2. Tizimdan chiqib qayta kiring.
+  3. Tizim sozlamalari → Klaviatura → Matn kiritish → Tahrirlash → «+» → Oʻzbek.
+
+Maketlar:
+  • Oʻzbek (yangi lotin) — Option: Option + o/g/s/c → ö/ğ/ş/ç (Shift bilan Ö/Ğ/Ş/Ç).
+  • Oʻzbek (yangi lotin) — alohida tugma: [ → ö, ] → ğ, ; → ş, \ → ç.
+
+Almashtirish: Ctrl+Space yoki 🌐 tugma.
+O'chirish: /Library/Keyboard Layouts/Ozbek-yangi-lotin.bundle ni o'chiring.
