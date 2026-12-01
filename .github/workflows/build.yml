@@ -17,8 +17,8 @@ jobs:
   macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install pyyaml
@@ -28,7 +28,7 @@ jobs:
         run: |
           pkgutil --payload-files dist/mac/dmg/*.pkg
           pkgutil --payload-files dist/mac/dmg/*.pkg | grep -q '\.keylayout$'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: macos
           path: dist/*.dmg
@@ -37,8 +37,8 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install pyyaml
@@ -123,7 +123,7 @@ jobs:
             if (Test-Path "HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\$k") { throw "$k registrda qoldi" }
           }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: windows
           path: |
@@ -138,12 +138,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: "Teg va YAML versiyasi mosligini tekshirish"
         run: |
           want=$(grep -E '^version:' layout/uz-yangi.yaml | sed -E 's/.*"(.*)".*/\1/')
           [ "v$want" = "$GITHUB_REF_NAME" ] || { echo "Teg $GITHUB_REF_NAME, YAML v$want"; exit 1; }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           path: out
           merge-multiple: true

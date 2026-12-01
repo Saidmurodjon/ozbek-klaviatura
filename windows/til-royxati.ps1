@@ -1,4 +1,4 @@
-# Maketlarni joriy foydalanuvçining til röyxatiga qöşadi yoki olib taşlaydi.
+﻿# Maketlarni joriy foydalanuvçining til röyxatiga qöşadi yoki olib taşlaydi.
 #   powershell -File til-royxati.ps1 -Klids "A0000443,A0010443" [-Remove]
 #
 # Qöşişda: röyxatda English (US) bölsa maket uning ostiga qöşiladi (ortiqça til paydo bölmaydi),
