@@ -100,12 +100,12 @@ jobs:
           windows\til-royxati.ps1 -Klids $klids -Remove
           Expect @('en-US=0409:00000409') @('en-US=0409:A0000443', 'en-US=0409:A0010443')
 
-          Write-Host "2. English (US) yo'q: Oʻzbek (lotin) qo'shiladi va olib tashlanadi"
+          Write-Host "2. English (US) yo'q: O'zbek (lotin) qo'shiladi va olib tashlanadi"
           SetOnly ru-RU
           windows\til-royxati.ps1 -Klids $klids
-          Expect @('ru-RU=0419:00000419', 'uz-Latn=0443:A0000443', 'uz-Latn=0443:A0010443') @('uz-Latn=0443:00000443')
+          Expect @('ru=0419:00000419', 'uz-Latn=0443:A0000443', 'uz-Latn=0443:A0010443') @('uz-Latn=0443:00000443')
           windows\til-royxati.ps1 -Klids $klids -Remove
-          Expect @('ru-RU=0419:00000419') @('uz-Latn=0443:A0000443')
+          Expect @('ru=0419:00000419') @('uz-Latn=0443:A0000443')
 
           Write-Host "3. Noto'g'ri KLID: ro'yxat o'zgarmasligi kerak"
           SetOnly en-US
