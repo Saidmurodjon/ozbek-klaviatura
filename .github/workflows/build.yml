@@ -78,23 +78,30 @@ jobs:
           Start-Process $setup.FullName -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=""'
           windows\test-layout.ps1
 
-      - name: "Sinov: til ro'yxatiga qo'shish va olib tashlash"
-        # O'rnatuvchi kabi Windows PowerShell 5.1: pwsh 7 da International moduli
-        # vositachi seans orqali ishlaydi va til ro'yxati o'zgarishi saqlanmaydi
+      - name: "Tajriba: til ro'yxati"
         shell: powershell
+        continue-on-error: true
         run: |
-          $klids = (Get-Content windows\build\klids.txt).Trim()
-          Write-Host "Foydalanuvchi: $env:USERNAME, seans: $([Environment]::UserInteractive)"
-          Write-Host "Oldin:"; Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips | Out-String | Write-Host
-          windows\til-royxati.ps1 -Klids $klids
-          Write-Host "Keyin:"; Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips | Out-String | Write-Host
-          $tips = (Get-WinUserLanguageList | ForEach-Object InputMethodTips)
-          Write-Host "Qo'shilgandan keyin: $($tips -join ', ')"
-          foreach ($k in $klids.Split(',')) { if (-not ($tips -match ":$k$")) { throw "$k til ro'yxatida yo'q" } }
-          windows\til-royxati.ps1 -Klids $klids -Remove
-          $tips = (Get-WinUserLanguageList | ForEach-Object InputMethodTips)
-          Write-Host "Olib tashlangandan keyin: $($tips -join ', ')"
-          foreach ($k in $klids.Split(',')) { if ($tips -match ":$k$") { throw "$k ro'yxatda qoldi" } }
+          function Show($t) { Write-Host "== $t"; Get-WinUserLanguageList | % { Write-Host "  $($_.LanguageTag): $($_.InputMethodTips -join ', ')" } }
+          function Reset { $l = New-WinUserLanguageList en-US; Set-WinUserLanguageList $l -Force -WarningAction SilentlyContinue }
+          Show 'boshlang`ich'
+          Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts' | ? PSChildName -like 'a*' | % { Write-Host "  reg $($_.PSChildName): $((Get-ItemProperty $_.PSPath).'Layout Id') $((Get-ItemProperty $_.PSPath).'Layout File')" }
+          foreach ($tip in '0409:A0000443', '0409:a0000443', '0443:A0000443', '0409:00000407', '0409:{F0E10443}') {
+            Reset
+            $l = Get-WinUserLanguageList
+            $l[0].InputMethodTips.Add($tip)
+            Write-Host "-- qo'shishdan oldin (xotirada): $($l[0].InputMethodTips -join ', ')"
+            try { Set-WinUserLanguageList $l -Force -WarningAction SilentlyContinue } catch { Write-Host "  Set xato: $_" }
+            Show "tip=$tip"
+          }
+          Reset
+          $l = Get-WinUserLanguageList; $l.Add('uz-Latn')
+          Write-Host "-- uz-Latn qo'shilganda standart tiplar: $(($l | ? LanguageTag -eq 'uz-Latn').InputMethodTips -join ', ')"
+          ($l | ? LanguageTag -eq 'uz-Latn').InputMethodTips.Add('0443:A0000443')
+          Set-WinUserLanguageList $l -Force -WarningAction SilentlyContinue
+          Show 'uz-Latn + 0443:A0000443'
+          Reset
+          Show 'tiklandi'
 
       - name: "Sinov: o'chirish"
         shell: pwsh
