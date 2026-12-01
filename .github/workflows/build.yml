@@ -79,7 +79,9 @@ jobs:
           windows\test-layout.ps1
 
       - name: "Sinov: til ro'yxatiga qo'shish va olib tashlash"
-        shell: pwsh
+        # O'rnatuvchi kabi Windows PowerShell 5.1: pwsh 7 da International moduli
+        # vositachi seans orqali ishlaydi va til ro'yxati o'zgarishi saqlanmaydi
+        shell: powershell
         run: |
           $klids = (Get-Content windows\build\klids.txt).Trim()
           windows\til-royxati.ps1 -Klids $klids
